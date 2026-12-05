@@ -1,0 +1,131 @@
+CREATE SCHEMA `bdArticulos` ;
+
+USE `bdArticulos` ;
+
+CREATE TABLE `bdarticulos`.`articulos` (
+  `idArticulo` INT AUTO_INCREMENT NOT NULL,
+  `nombre` VARCHAR(45) NULL,
+  `precio` DECIMAL(10,2) NULL,
+  `idCategoria` INT NULL,
+  `estado` INT NULL,
+  PRIMARY KEY (`idArticulo`)) ENGINE=InnoDB AUTO_INCREMENT=1;
+;
+
+CREATE TABLE `bdarticulos`.`categorias` (
+  `idCategoria` INT AUTO_INCREMENT NOT NULL,
+  `nombre` VARCHAR(45) NULL,
+  `estado` INT NULL,
+  PRIMARY KEY (`idCategoria`)) ENGINE=InnoDB AUTO_INCREMENT=1;
+
+CREATE TABLE `bdarticulos`.`cliente` (
+  `idCliente` INT NOT NULL AUTO_INCREMENT,
+  `dni` INT NULL,
+  `nombre` VARCHAR(45) NULL,
+  `apellido` VARCHAR(45) NULL,
+  `fecha_nacimiento` VARCHAR(45) NULL,
+  `direccion` VARCHAR(45) NULL,
+  `nacionalidad` VARCHAR(45) NULL,
+  `provincia` VARCHAR(45) NULL,
+  `genero` VARCHAR(45) NULL,
+  `email` VARCHAR(45) NULL,
+  `telefono` INT NULL,
+  `estado` INT NULL,
+  PRIMARY KEY (`idCliente`));
+
+ALTER TABLE `bdarticulos`.`cliente` 
+CHANGE COLUMN `fecha_nacimiento` `fecha_nacimiento` DATE NULL DEFAULT NULL ;
+
+
+
+
+INSERT INTO `bdarticulos`.`articulos` (`nombre`, `precio`, `idCategoria`, `estado`) VALUES ('Coca Cola',76,1,1);
+INSERT INTO `bdarticulos`.`articulos` (`nombre`, `precio`, `idCategoria`, `estado`) VALUES ('Pepsi',45,1,1);
+INSERT INTO `bdarticulos`.`articulos` (`nombre`, `precio`, `idCategoria`, `estado`) VALUES ('Manaos',30,1,1);
+INSERT INTO `bdarticulos`.`articulos` (`nombre`, `precio`, `idCategoria`, `estado`) VALUES ('Yogur',25,2,1);
+INSERT INTO `bdarticulos`.`articulos` (`nombre`, `precio`, `idCategoria`, `estado`) VALUES ('Leche',30,2,1);
+INSERT INTO `bdarticulos`.`articulos` (`nombre`, `precio`, `idCategoria`, `estado`) VALUES ('Peras',41,3,1);
+INSERT INTO `bdarticulos`.`articulos` (`nombre`, `precio`, `idCategoria`, `estado`) VALUES ('Bananas',36,3,1);
+INSERT INTO `bdarticulos`.`articulos` (`nombre`, `precio`, `idCategoria`, `estado`) VALUES ('Lechuga',57,3,1);
+INSERT INTO `bdarticulos`.`articulos` (`nombre`, `precio`, `idCategoria`, `estado`) VALUES ('Tarta de Ricota',125,5,1);
+
+
+
+INSERT INTO `bdarticulos`.`categorias` (`nombre`, `estado`) VALUES ('Bebidas',1);
+INSERT INTO `bdarticulos`.`categorias` (`nombre`, `estado`) VALUES ('Lacteos',1);
+INSERT INTO `bdarticulos`.`categorias` (`nombre`, `estado`) VALUES ('Frutas/Verduras',1);
+INSERT INTO `bdarticulos`.`categorias` (`nombre`, `estado`) VALUES ('Condimentos',1);
+INSERT INTO `bdarticulos`.`categorias` (`nombre`, `estado`) VALUES ('Reposteria',1);
+INSERT INTO `bdarticulos`.`categorias` (`nombre`, `estado`) VALUES ('Granos/Cereales',1);
+INSERT INTO `bdarticulos`.`categorias` (`nombre`, `estado`) VALUES ('Carnes',1);
+INSERT INTO `bdarticulos`.`categorias` (`nombre`, `estado`) VALUES ('Pescados/Mariscos',1);
+
+
+INSERT INTO `bdarticulos`.`cliente` (`dni`, `nombre`, `apellido`, `fecha_nacimiento`, `direccion`, `nacionalidad`, `provincia`, `genero`, `email`, `telefono`, `estado`) 
+VALUES (145674, 'Paola', 'Suarez', '2000-03-03', 'fabri 542', 'Argentina', 'Buenos Aires', 'Femenino', 'paorla.reg@ado.com', 7546666, 1),
+(289382, 'Carlos', 'Gomez', '1995-10-15', 'Av. Siempre Viva 123', 'Argentina', 'Cordoba', 'Masculino', 'carlos@mail.com', 11223344, 1),
+(155674, 'Enrique', 'Benitez', '1997-12-24', 'Las Rosas 5423', 'Argentina', 'Santa Fe', 'Masculino', 'benEnr455@ado.com', 1564648971, 1),
+(289382, 'Fabiola', 'Nuñez', '1985-09-17', 'Av. Pueyrredon 123', 'Argentina', 'Buenos Aires', 'Femenino', '1fani@mail.com', 11425648, 1),
+(144567, 'Myriam', 'Nielsen', '1979-05-13', 'Pilcomayo 4266', 'Argentina', 'Santa Fe', 'Femenino', 'MYri_4@mailito.com', 157436666, 1),
+(426974, 'Nahuel', 'Fabregas', '1987-06-07', 'Av. San Ignacio 123', 'Argentina', 'Cordoba', 'Masculino', 'nahuuu@mail.com', 14297534, 1),
+(154671, 'Heraldo', 'Gandara', '1994-11-16', 'Av. Alem 4451', 'Argentina', 'Buenos Aires', 'Masculino', 'Gandar6@ado.com', 14667211, 1),
+(281114, 'Julia', 'Vonano', '1953-02-18', 'Av. Pueyrredon 1004', 'Argentina', 'Buenos Aires', 'Femenino', 'vonanot@mail.com', 11448978, 2);
+
+
+CREATE TABLE `bdarticulos`.`facturas` (
+  `idFactura` INT NOT NULL AUTO_INCREMENT,
+  `idCliente` INT NULL,
+  `fecha` DATE NULL,
+  `total` INT NULL,
+  `estado` INT NULL,
+  PRIMARY KEY (`idFactura`));
+
+
+INSERT INTO `bdarticulos`.`facturas` (`idCliente`, `fecha`, `total`, `estado`) 
+VALUES ('1', '2019-01-01', '5000', '1'),
+('2', '2019-02-12', '50000', '1'),
+('3', '2019-02-24', '53100', '1'),
+('4', '2019-03-07', '3400', '1'),
+('1', '2019-03-16', '780', '0'),
+('2', '2019-03-22', '780', '0'),
+('3', '2019-03-22', '875', '0');
+
+
+CREATE TABLE `bdarticulos`.`detallefactura` (
+  `idDetalleFactura` INT NOT NULL,
+  `idFactura` INT NULL,
+  `idArticulo` INT NULL,
+  `cantidad` INT NULL,
+  `estado` INT NULL,
+  PRIMARY KEY (`idDetalleFactura`));
+
+ALTER TABLE `bdarticulos`.`detallefactura` 
+CHANGE COLUMN `idFactura` `idFactura` INT(11) NOT NULL ,
+CHANGE COLUMN `idArticulo` `idArticulo` INT(11) NOT NULL ;
+
+ALTER TABLE `bdarticulos`.`detallefactura` 
+CHANGE COLUMN `idDetalleFactura` `idDetalleFactura` INT(11) NOT NULL AUTO_INCREMENT ;
+
+INSERT INTO `bdarticulos`.`detallefactura` (`idFactura`, `idArticulo`, `cantidad`, `estado`) VALUES ('1', '1', '30', '1'),
+('1', '2', '10', '1'),
+('1', '3', '10', '1'),
+('1', '4', '5', '1'),
+('1', '5', '5', '1'),
+('2', '1', '10', '1'),
+('2', '2', '5', '1'),
+('2', '3', '7', '0');
+
+ALTER TABLE `bdarticulos`.`detallefactura` 
+CHANGE COLUMN `estado` `subtotal` INT(11) NULL DEFAULT NULL ,
+ADD COLUMN `nombreArticulo` VARCHAR(45) NULL AFTER `subtotal`;
+
+
+UPDATE `bdarticulos`.`detallefactura` SET `subtotal`='3750', `nombreArticulo`='Tarta de Ricota' WHERE `idDetalleFactura`='1';
+UPDATE `bdarticulos`.`detallefactura` SET `subtotal`='760', `nombreArticulo`='Coca Cola' WHERE `idDetalleFactura`='2';
+UPDATE `bdarticulos`.`detallefactura` SET `subtotal`='450', `nombreArticulo`='Pepsi' WHERE `idDetalleFactura`='3';
+UPDATE `bdarticulos`.`detallefactura` SET `subtotal`='150', `nombreArticulo`='Manaos' WHERE `idDetalleFactura`='4';
+UPDATE `bdarticulos`.`detallefactura` SET `subtotal`='125', `nombreArticulo`='Yogur' WHERE `idDetalleFactura`='5';
+UPDATE `bdarticulos`.`detallefactura` SET `subtotal`='1250', `nombreArticulo`='Tarta de Ricota' WHERE `idDetalleFactura`='6';
+UPDATE `bdarticulos`.`detallefactura` SET `subtotal`='380', `nombreArticulo`='Coca Cola' WHERE `idDetalleFactura`='7';
+UPDATE `bdarticulos`.`detallefactura` SET `subtotal`='315', `nombreArticulo`='Pepsi' WHERE `idDetalleFactura`='8';
+
+

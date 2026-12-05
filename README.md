@@ -1,0 +1,19 @@
+# ClienteFacturaSist
+Proyecto integral de java
+
+Trabajo Práctico Integrador propio de la Tecnicatura Superior en Programación
+
+Creado por Hermenegildo Toloza, Legajo: 24314, UTN FRGP. Subido el 5/12/2026 a las 14:33 PM. Buenos Aires, Argentina. Todos los derechos reservados (sin licencia permisiva para copia, distribución, modificación, descarga y falsificación de derechos de autor)
+
+Requerimientos:
+Dynamic Web Project de Java, compilado en Eclipse Oxygen.2 Release (4.7.2), Servidor Apache Tomcat v8.5, Base de datos ubicada en Workbench 6.3, conector JDBC ubicado en ...Contexto\Proyecto_3Capas_BDArticulos\WebContent\WEB-INF\lib\mysql-connector-java-5.1.47-bin.jar 
+
+Conceptos: 
+Programación en 3 capas, Java (JSP, Servlets, Clases, Interfaces), Bases de datos (conexión JDBC, Lenguaje SQL, ABM entre tablas, Relación entre tablas), Validación de datos, Herencia y Polimorfismo.
+
+Sistema:
+Facturación de clientes: ABM de clientes, Creación y Vista de Factura con sus detalles de líneas.
+Estructura:
+<img width="867" height="952" alt="DATOSDATOS" src="https://github.com/user-attachments/assets/c786ce78-de81-4c49-a043-d8af3eb55858" />
+
+ 
