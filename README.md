@@ -3,7 +3,7 @@ Proyecto integral de java
 
 Trabajo Práctico Integrador propio de la Tecnicatura Superior en Programación
 
-Creado por Hermenegildo Toloza, Legajo: 24314, UTN FRGP. Subido el 5/12/2026 a las 14:33 PM. Buenos Aires, Argentina. Todos los derechos reservados (sin licencia permisiva para copia, distribución, modificación, descarga y falsificación de derechos de autor)
+Creado por Hermenegildo Toloza, Legajo: 24314, UTN FRGP. Subido el 5/12/2026 a las 18:40 PM. Buenos Aires, Argentina. Todos los derechos reservados (sin licencia permisiva para copia, distribución, modificación, descarga y falsificación de derechos de autor)
 
 Requerimientos:
 Dynamic Web Project de Java, compilado en Eclipse Oxygen.2 Release (4.7.2), Servidor Apache Tomcat v8.5, Base de datos ubicada en Workbench 6.3, conector JDBC ubicado en ...Contexto\Proyecto_3Capas_BDArticulos\WebContent\WEB-INF\lib\mysql-connector-java-5.1.47-bin.jar 
