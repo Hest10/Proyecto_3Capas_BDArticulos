@@ -13,8 +13,6 @@ Programación en 3 capas, Java (JSP, Servlets, Clases, Interfaces), Bases de dat
 
 Sistema:
 Facturación de clientes: ABM de clientes, Creación y Vista de Factura con sus detalles de líneas.
-Estructura:
-<img width="867" height="952" alt="DATOSDATOS" src="https://github.com/user-attachments/assets/d9ac0c07-599e-489c-9ba0-b7c41d5a3109" />
 
 
  
