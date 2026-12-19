@@ -15,4 +15,5 @@ Sistema:
 Facturación de clientes: ABM de clientes, Creación y Vista de Factura con sus detalles de líneas.
 
 
- 
+ <img width="867" height="952" alt="730990503-d9ac0c07-599e-489c-9ba0-b7c41d5a3109" src="https://github.com/user-attachments/assets/952ab65d-0900-445c-9c66-da917d37f9c8" />
+
